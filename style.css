@@ -1,0 +1,612 @@
+:root {
+  --sky-top: #3b82f6;
+  --sky-bottom: #93c5fd;
+  --mario-red: #e52521;
+  --mario-red-dark: #b91c1c;
+  --coin-gold: #facc15;
+  --coin-gold-dark: #ca8a04;
+  --pipe-green: #16a34a;
+  --pipe-green-dark: #15803d;
+  --brick-brown: #b45309;
+  --brick-dark: #78350f;
+  --panel-bg: rgba(255, 255, 255, 0.95);
+  --text-dark: #1e293b;
+  --text-muted: #475569;
+  --border-radius: 14px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Kantumruy Pro", sans-serif;
+  background: linear-gradient(180deg, #1e3a8a 0%, #2563eb 45%, #60a5fa 100%);
+  color: var(--text-dark);
+  min-height: 100vh;
+  padding: 16px;
+}
+
+.app-shell {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Header */
+.school-header {
+  background: var(--panel-bg);
+  border: 4px solid #1e293b;
+  border-radius: var(--border-radius);
+  padding: 14px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  box-shadow: 0 6px 0 #1e293b;
+}
+
+.school-brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.school-badge {
+  width: 54px;
+  height: 54px;
+  background: var(--coin-gold);
+  border: 3px solid #1e293b;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-size: 28px;
+}
+
+.school-title {
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--mario-red);
+  line-height: 1.25;
+}
+
+.game-subtitle {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.hud-bar {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.hud-item {
+  background: #0f172a;
+  color: #f8fafc;
+  border: 3px solid #334155;
+  border-radius: 10px;
+  padding: 8px 14px;
+  min-width: 96px;
+  text-align: center;
+}
+
+.hud-label {
+  display: block;
+  font-size: 0.7rem;
+  color: #94a3b8;
+  font-weight: 600;
+}
+
+.hud-value {
+  font-family: "Press Start 2P", monospace;
+  font-size: 0.95rem;
+  color: var(--coin-gold);
+  margin-top: 4px;
+  display: block;
+}
+
+/* Controls Bar */
+.controls-bar {
+  background: var(--panel-bg);
+  border: 3px solid #1e293b;
+  border-radius: var(--border-radius);
+  padding: 12px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 5px 0 #1e293b;
+}
+
+.stage-selector,
+.toggle-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.btn {
+  font-family: "Kantumruy Pro", sans-serif;
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 8px 13px;
+  border: 2.5px solid #1e293b;
+  border-radius: 10px;
+  background: #f1f5f9;
+  color: #1e293b;
+  cursor: pointer;
+  box-shadow: 0 3px 0 #1e293b;
+  transition: transform 0.08s ease, background 0.15s ease;
+}
+
+.btn:hover {
+  background: #e2e8f0;
+}
+
+.btn:active {
+  transform: translateY(3px);
+  box-shadow: 0 0 0 #1e293b;
+}
+
+.stage-btn.active {
+  background: var(--mario-red);
+  color: #ffffff;
+}
+
+.toggle-btn.active {
+  background: var(--pipe-green);
+  color: #ffffff;
+}
+
+.action-btn {
+  background: var(--coin-gold);
+  color: #1e293b;
+}
+
+.mini-btn {
+  padding: 4px 10px;
+  font-size: 0.8rem;
+  background: #fef08a;
+}
+
+/* Mario World Stage */
+.game-stage {
+  position: relative;
+  background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-bottom) 100%);
+  border: 4px solid #1e293b;
+  border-radius: var(--border-radius);
+  overflow: hidden;
+  box-shadow: 0 7px 0 #1e293b;
+}
+
+.sky-decor {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 18px;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.cloud {
+  font-size: 2rem;
+  opacity: 0.9;
+  animation: floatCloud 18s linear infinite;
+}
+
+.cloud-2 {
+  animation-delay: -9s;
+}
+
+@keyframes floatCloud {
+  0% { transform: translateX(-20px); }
+  50% { transform: translateX(30px); }
+  100% { transform: translateX(-20px); }
+}
+
+.world-tag {
+  background: rgba(15, 23, 42, 0.72);
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+}
+
+/* Prompt Panel */
+.prompt-panel {
+  max-width: 720px;
+  margin: 4px auto 14px;
+  background: var(--panel-bg);
+  border: 3.5px solid #1e293b;
+  border-radius: 16px;
+  padding: 16px 20px;
+  text-align: center;
+  box-shadow: 0 6px 0 rgba(30, 41, 59, 0.35);
+}
+
+.prompt-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  gap: 8px;
+}
+
+.stage-desc {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--pipe-green-dark);
+}
+
+.target-display {
+  background: #f8fafc;
+  border: 3px dashed #94a3b8;
+  border-radius: 14px;
+  padding: 14px;
+  margin-bottom: 12px;
+}
+
+.khmer-target {
+  font-size: 3.4rem;
+  font-weight: 700;
+  line-height: 1.4;
+  color: #0f172a;
+  letter-spacing: 2px;
+  min-height: 76px;
+}
+
+.char-done {
+  color: var(--pipe-green);
+}
+
+.char-current {
+  color: var(--mario-red);
+  text-decoration: underline;
+  text-decoration-thickness: 4px;
+}
+
+.key-coach {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.coach-badge {
+  background: #e0f2fe;
+  border: 2px solid #0284c7;
+  color: #0369a1;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.88rem;
+}
+
+.typing-input {
+  width: 100%;
+  font-family: "Kantumruy Pro", sans-serif;
+  font-size: 1.35rem;
+  font-weight: 600;
+  text-align: center;
+  padding: 10px 14px;
+  border: 3px solid #1e293b;
+  border-radius: 12px;
+  outline: none;
+  background: #ffffff;
+}
+
+.typing-input:focus {
+  border-color: var(--mario-red);
+  box-shadow: 0 0 0 4px rgba(229, 37, 33, 0.2);
+}
+
+.feedback-msg {
+  margin-top: 8px;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.feedback-msg.error {
+  color: var(--mario-red);
+  font-weight: 700;
+}
+
+.feedback-msg.success {
+  color: var(--pipe-green-dark);
+  font-weight: 700;
+}
+
+/* Mario Track */
+.track-area {
+  position: relative;
+  height: 92px;
+  margin: 0 24px;
+}
+
+.mario-actor {
+  position: absolute;
+  bottom: 0;
+  left: 4%;
+  font-size: 2.8rem;
+  transition: left 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 3;
+}
+
+.mario-sprite {
+  display: inline-block;
+  transform: scaleX(-1);
+}
+
+.mario-actor.jump .mario-sprite {
+  animation: marioJump 0.38s ease;
+}
+
+@keyframes marioJump {
+  0% { transform: scaleX(-1) translateY(0); }
+  50% { transform: scaleX(-1) translateY(-42px); }
+  100% { transform: scaleX(-1) translateY(0); }
+}
+
+.mario-actor.bump {
+  animation: marioBump 0.28s ease;
+}
+
+@keyframes marioBump {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-8px); }
+  75% { transform: translateX(8px); }
+}
+
+.question-block {
+  position: absolute;
+  bottom: 52px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 38px;
+  height: 38px;
+  background: var(--coin-gold);
+  border: 3px solid #1e293b;
+  border-radius: 6px;
+  font-family: "Press Start 2P", monospace;
+  font-size: 1rem;
+  display: grid;
+  place-items: center;
+  color: #78350f;
+  box-shadow: 0 3px 0 #1e293b;
+}
+
+.question-block.hit {
+  animation: blockHit 0.25s ease;
+}
+
+@keyframes blockHit {
+  0% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(-12px); }
+  100% { transform: translateX(-50%) translateY(0); }
+}
+
+.goal-flag {
+  position: absolute;
+  right: 2%;
+  bottom: 0;
+  font-size: 2.8rem;
+}
+
+.floating-score {
+  position: absolute;
+  left: 50%;
+  bottom: 92px;
+  transform: translateX(-50%);
+  font-family: "Press Start 2P", monospace;
+  font-size: 0.85rem;
+  color: #fef08a;
+  text-shadow: 2px 2px 0 #1e293b;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.floating-score.show {
+  animation: floatUp 0.6s ease forwards;
+}
+
+@keyframes floatUp {
+  0% { opacity: 1; transform: translate(-50%, 0); }
+  100% { opacity: 0; transform: translate(-50%, -26px); }
+}
+
+.ground-bricks {
+  height: 26px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--brick-brown) 0px,
+    var(--brick-brown) 38px,
+    var(--brick-dark) 38px,
+    var(--brick-dark) 42px
+  );
+  border-top: 4px solid #16a34a;
+}
+
+/* Visual NiDA Keyboard */
+.keyboard-section {
+  background: var(--panel-bg);
+  border: 3.5px solid #1e293b;
+  border-radius: var(--border-radius);
+  padding: 14px 16px;
+  box-shadow: 0 5px 0 #1e293b;
+}
+
+.keyboard-section.hidden,
+.hidden {
+  display: none !important;
+}
+
+.keyboard-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.keyboard-header h2 {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.finger-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.legend-dot {
+  padding: 3px 9px;
+  border-radius: 6px;
+  border: 1.5px solid #1e293b;
+}
+
+.virtual-keyboard {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  user-select: none;
+}
+
+.kb-row {
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.kb-key {
+  min-width: 54px;
+  height: 52px;
+  border: 2px solid #1e293b;
+  border-radius: 8px;
+  padding: 4px 6px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 3px 0 #1e293b;
+  position: relative;
+  cursor: pointer;
+  transition: transform 0.08s ease;
+}
+
+.kb-key:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #1e293b;
+}
+
+.kb-key.space-key {
+  min-width: 260px;
+  align-items: center;
+  justify-content: center;
+}
+
+.kb-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #334155;
+}
+
+.kb-kh-shift {
+  color: #9333ea;
+}
+
+.kb-kh-main {
+  font-size: 1.15rem;
+  font-weight: 700;
+  text-align: center;
+  color: #0f172a;
+}
+
+/* Finger Color Coding */
+.f-pinky { background: #fce7f3; }
+.f-ring { background: #fef3c7; }
+.f-middle { background: #dcfce7; }
+.f-index-l { background: #dbeafe; }
+.f-index-r { background: #e0e7ff; }
+.f-thumb { background: #f1f5f9; }
+
+.kb-key.target-key {
+  outline: 4px solid var(--mario-red);
+  background: #fef08a !important;
+  transform: scale(1.06);
+  z-index: 2;
+}
+
+/* Modal */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.75);
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  z-index: 50;
+}
+
+.modal-card {
+  background: #ffffff;
+  border: 4px solid #1e293b;
+  border-radius: 18px;
+  padding: 24px;
+  max-width: 440px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 8px 0 #1e293b;
+}
+
+.modal-trophy {
+  font-size: 3.5rem;
+  margin-bottom: 8px;
+}
+
+.modal-school {
+  color: var(--mario-red);
+  font-weight: 700;
+  margin: 6px 0 14px;
+}
+
+.modal-stats {
+  background: #f8fafc;
+  border: 2px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 16px;
+  font-size: 1rem;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 680px) {
+  .khmer-target {
+    font-size: 2.5rem;
+  }
+  .kb-key {
+    min-width: 40px;
+    height: 46px;
+  }
+}
