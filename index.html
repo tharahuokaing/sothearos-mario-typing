@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>សាលាបឋមសិក្សាសុធារស — Mario Typing Test (Khmer Unicode NiDA)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;600;700&family=Press+Start+2P&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top School Header -->
+    <header class="school-header">
+      <div class="school-brand">
+        <div class="school-badge" aria-hidden="true">🏫</div>
+        <div>
+          <h1 class="school-title">សាលាបឋមសិក្សាសុធារស</h1>
+          <p class="game-subtitle">MARIO TYPING TEST • ល្បែងហាត់វាយអក្សរខ្មែរ Unicode (NiDA)</p>
+        </div>
+      </div>
+
+      <div class="hud-bar">
+        <div class="hud-item">
+          <span class="hud-label">COINS 🪙</span>
+          <span id="coinCount" class="hud-value">00</span>
+        </div>
+        <div class="hud-item">
+          <span class="hud-label">SCORE ⭐</span>
+          <span id="scoreCount" class="hud-value">0000</span>
+        </div>
+        <div class="hud-item">
+          <span class="hud-label">ACCURACY 🎯</span>
+          <span id="accuracyCount" class="hud-value">100%</span>
+        </div>
+        <div class="hud-item">
+          <span class="hud-label">WPM ⚡</span>
+          <span id="wpmCount" class="hud-value">0</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Classroom Control Bar -->
+    <section class="controls-bar" aria-label="Classroom Controls">
+      <div class="stage-selector" role="group" aria-label="Select Stage">
+        <button class="btn stage-btn active" data-stage="0">វគ្គ ១៖ ព្យញ្ជនៈ (Consonants)</button>
+        <button class="btn stage-btn" data-stage="1">វគ្គ ២៖ ស្រៈនិស្ស័យ (Vowels)</button>
+        <button class="btn stage-btn" data-stage="2">វគ្គ ៣៖ ជើងអក្សរ (J + Coeng)</button>
+        <button class="btn stage-btn" data-stage="3">វគ្គ ៤៖ ពាក្យខ្លីៗ (Words)</button>
+      </div>
+
+      <div class="toggle-group">
+        <button id="btnSlowMode" class="btn toggle-btn active" title="បន្ថយល្បឿនសម្រាប់សិស្សថ្មី">🐢 ល្បឿនយឺត (Gentle)</button>
+        <button id="btnTeacherMode" class="btn toggle-btn" title="គ្រូអាចចុចរំលង ឬបង្ហាញជំនួយ">👨‍🏫 Teacher Mode</button>
+        <button id="btnKeyboardToggle" class="btn toggle-btn active" title="បង្ហាញ/លាក់ក្តារចុច NiDA">⌨️ ក្តារចុចជំនួយ</button>
+        <button id="btnSoundToggle" class="btn toggle-btn active" title="បើក/បិទសំឡេង">🔊 សំឡេង: បើក</button>
+        <button id="btnReset" class="btn action-btn" title="ចាប់ផ្តើមឡើងវិញ">🔄 ចាប់ផ្តើមថ្មី</button>
+      </div>
+    </section>
+
+    <!-- Mario World Game Stage -->
+    <main class="game-stage" id="gameStage">
+      <div class="sky-decor">
+        <div class="cloud cloud-1">☁️</div>
+        <div class="cloud cloud-2">☁️</div>
+        <div class="world-tag">WORLD <span id="worldNum">1-1</span> • សាលាបឋមសិក្សាសុធារស</div>
+      </div>
+
+      <!-- Target Prompt Card -->
+      <div class="prompt-panel">
+        <div class="prompt-header">
+          <span id="stageDescription" class="stage-desc">វាយព្យញ្ជនៈខ្មែរដែលបង្ហាញខាងក្រោម</span>
+          <button id="btnTeacherSkip" class="btn mini-btn hidden">⏭️ រំលងពាក្យនេះ (Skip)</button>
+        </div>
+
+        <div class="target-display">
+          <div id="targetChars" class="khmer-target" aria-live="polite">ក</div>
+          <div class="key-coach">
+            <span class="coach-badge">ចុចគ្រាប់ចុច៖ <strong id="keyHintText">K</strong></span>
+            <span class="coach-badge">ម្រាមដៃ៖ <strong id="fingerHintText">ដៃស្តាំ - ម្រាមកណ្តាល</strong></span>
+          </div>
+        </div>
+
+        <!-- Hidden/Visible Input for Khmer IME & Direct Keystroke Capture -->
+        <div class="input-row">
+          <input
+            type="text"
+            id="typingInput"
+            class="typing-input"
+            placeholder="ចុចទីនេះ ហើយចាប់ផ្តើមវាយអក្សរខ្មែរ (បើក Khmer Unicode NiDA)..."
+            autocomplete="off"
+            autocorrect="off"
+            autocapitalize="off"
+            spellcheck="false"
+          />
+        </div>
+        <p id="feedbackMsg" class="feedback-msg">សូមប្តូរក្តារចុចទៅជា <strong>Khmer Unicode (NiDA)</strong> រួចវាយអក្សរខាងលើ!</p>
+      </div>
+
+      <!-- Mario Character Track -->
+      <div class="track-area">
+        <div id="floatingScore" class="floating-score">+100</div>
+        <div id="marioActor" class="mario-actor" aria-label="Mario Character">
+          <div class="mario-sprite">🏃‍♂️</div>
+        </div>
+        <div id="questionBlock" class="question-block" title="Question Block">?</div>
+        <div class="goal-flag" title="Finish Flag">🚩</div>
+      </div>
+
+      <!-- Brick Ground -->
+      <div class="ground-bricks"></div>
+    </main>
+
+    <!-- Visual NiDA Keyboard Guide -->
+    <section id="keyboardSection" class="keyboard-section" aria-label="Khmer NiDA Keyboard Guide">
+      <div class="keyboard-header">
+        <h2>ក្តារចុចជំនួយ Khmer Unicode (NiDA Layout)</h2>
+        <div class="finger-legend">
+          <span class="legend-dot f-pinky">កូនដៃ</span>
+          <span class="legend-dot f-ring">នាងដៃ</span>
+          <span class="legend-dot f-middle">ម្រាមកណ្តាល</span>
+          <span class="legend-dot f-index-l">ចង្អុលដៃឆ្វេង</span>
+          <span class="legend-dot f-index-r">ចង្អុលដៃស្តាំ</span>
+        </div>
+      </div>
+      <div id="virtualKeyboard" class="virtual-keyboard"></div>
+    </section>
+
+    <!-- Stage Clear Modal -->
+    <div id="stageModal" class="modal-overlay hidden" role="dialog" aria-modal="true">
+      <div class="modal-card">
+        <div class="modal-trophy">🏆</div>
+        <h2>អបអរសាទរ! ឆ្លងផុតវគ្គសិក្សា!</h2>
+        <p class="modal-school">សាលាបឋមសិក្សាសុធារស — Mario Typing Test</p>
+        <div class="modal-stats">
+          <div>ពិន្ទុសរុប៖ <strong id="finalScore">0</strong></div>
+          <div>កាក់មាស៖ <strong id="finalCoins">0</strong></div>
+          <div>ភាពត្រឹមត្រូវ៖ <strong id="finalAccuracy">100%</strong></div>
+        </div>
+        <div class="modal-actions">
+          <button id="btnReplayStage" class="btn toggle-btn">🔁 ហាត់វគ្គនេះម្តងទៀត</button>
+          <button id="btnNextStage" class="btn action-btn">➡️ បន្តទៅវគ្គបន្ទាប់</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
